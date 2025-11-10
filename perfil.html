@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil — Gerenciador de Jogos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="logo">Game<span class="accent">Vault</span></div>
+    <nav class="menu">
+      <a href="biblioteca.html">Biblioteca</a>
+      <a href="perfil.html" class="active">Perfil</a>
+      <a href="#" id="communityBtn2">Comunidade</a>
+      <button id="logoutBtn2" class="btn small ghost">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container single">
+    <section class="profile-card card">
+      <div class="avatar">GV</div>
+      <h2 id="profileName">—</h2>
+      <p id="profileDesc">Descrição rápida do jogador (edite aqui).</p>
+
+      <h3>Preferências</h3>
+      <p>Gêneros favoritos: Ação, RPG, Indie</p>
+      <div class="row">
+        <button id="editBtn" class="btn">Editar perfil</button>
+        <button id="backBtn" class="btn ghost">Voltar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Feito com ♥ — Demo localStorage</footer>
+
+  <script>
+    const name = localStorage.getItem('gv_username') || 'Visitante';
+    document.getElementById('profileName').innerText = name;
+    document.getElementById('profileDesc').innerText = 'Gamer ocupado, mas sempre com tempo pro próximo run.';
+    document.getElementById('backBtn').addEventListener('click', ()=> location.href = 'biblioteca.html');
+    document.getElementById('logoutBtn2').addEventListener('click', ()=>{
+      localStorage.removeItem('gv_username');
+      window.location.href = 'index.html';
+    });
+    document.getElementById('communityBtn2').addEventListener('click', ()=> alert('Comunidade simulada.'));
+  </script>
+</body>
+</html>

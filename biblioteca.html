@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biblioteca — Gerenciador de Jogos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="logo">Game<span class="accent">Vault</span></div>
+    <nav class="menu">
+      <a href="biblioteca.html" class="active">Biblioteca</a>
+      <a href="perfil.html">Perfil</a>
+      <a href="#" id="communityBtn">Comunidade</a>
+      <button id="logoutBtn" class="btn small ghost">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="left-col">
+      <div class="card">
+        <h2>Adicionar jogo</h2>
+        <input id="gameName" placeholder="Nome do jogo" />
+        <label class="file-input">
+          <input id="gameCover" type="file" accept="image/*" />
+          <span>Escolher capa</span>
+        </label>
+        <select id="gameStatus">
+          <option value="jogando">Jogando</option>
+          <option value="zerado">Zerado</option>
+          <option value="quer">Quero jogar</option>
+        </select>
+        <div class="row">
+          <button id="addGameBtn" class="btn">Adicionar</button>
+          <button id="clearBtn" class="btn ghost">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card info-card">
+        <h3>Bem, <span id="userGreeting">—</span></h3>
+        <p>Use o formulário acima para adicionar jogos à sua biblioteca. Os dados ficam salvos no seu navegador.</p>
+      </div>
+    </section>
+
+    <section class="right-col">
+      <h2>Minha Biblioteca</h2>
+      <div id="gamesGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Feito com ♥ — Demo localStorage</footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Quick UX: community button shows alert (placeholder)
+    document.getElementById('communityBtn').addEventListener('click', ()=>{
+      alert('Comunidade: recurso simulado (apenas para mockup).');
+    });
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem('gv_username');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

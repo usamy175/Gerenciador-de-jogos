@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Gerenciador de Jogos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="logo">Game<span class="accent">Vault</span></div>
+  </header>
+
+  <main class="center-card">
+    <div class="card auth-card">
+      <h1>Bem-vindo</h1>
+      <p>Entre com seu nome para acessar sua biblioteca</p>
+      <input id="username" placeholder="Seu nome" maxlength="30" />
+      <div class="row">
+        <button id="enterBtn" class="btn">Entrar</button>
+        <button id="guestBtn" class="btn ghost">Entrar como visitante</button>
+      </div>
+    </div>
+    <p class="small-note">Projeto: Gerenciador de Jogos — Demo (localStorage)</p>
+  </main>
+
+  <script>
+    document.getElementById('enterBtn').addEventListener('click', function(){
+      const name = document.getElementById('username').value.trim();
+      if(!name){ alert('Coloca teu nome, veiinho.'); return; }
+      localStorage.setItem('gv_username', name);
+      window.location.href = 'biblioteca.html';
+    });
+    document.getElementById('guestBtn').addEventListener('click', function(){
+      localStorage.setItem('gv_username', 'Visitante');
+      window.location.href = 'biblioteca.html';
+    });
+
+    // If already logged, redirect
+    if(localStorage.getItem('gv_username')){
+      // small delay so user sees the page if they intentionally opened it
+      setTimeout(()=>{ window.location.href = 'biblioteca.html'; }, 700);
+    }
+  </script>
+</body>
+</html>
