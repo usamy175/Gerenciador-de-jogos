@@ -27,7 +27,7 @@
   <script>
     document.getElementById('enterBtn').addEventListener('click', function(){
       const name = document.getElementById('username').value.trim();
-      if(!name){ alert('Coloca teu nome, veiinho.'); return; }
+      if(!name){ alert('Insira seu nome'); return; }
       localStorage.setItem('gv_username', name);
       window.location.href = 'biblioteca.html';
     });

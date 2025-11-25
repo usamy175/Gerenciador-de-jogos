@@ -46,10 +46,7 @@ a{color:var(--accent);text-decoration:none}
 input, select{width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid rgba(192, 152, 245, 0.863);background:transparent;color:inherit}
 
 /* Itens dentro do select */
-select option {
-  background-color: #0b0b0f; /* fundo escuro das opções */
-  color: #e6e6f2; /* texto visível */
-}
+select option{background-color: #0b0b0f; /* fundo escuro das opções */ color: #e6e6f2;}
 
 .file-input{display:inline-block;padding:8px;border-radius:10px;border:1px dashed rgba(192, 152, 245, 0.863);cursor:pointer;text-align:center}
 .file-input input{display:none}
@@ -84,4 +81,113 @@ select option {
   .grid{grid-template-columns:repeat(1,1fr)}
   .auth-card{width:92%}
   .topbar{height:56px}
+}
+.bg {
+  height: 100vh;
+  background: url("https://i.imgur.com/LRkb6cG.jpeg") left center / cover no-repeat,
+              url("https://i.imgur.com/XoDq7Pk.jpeg") center center / cover no-repeat,
+              url("https://i.imgur.com/yS3T7dy.jpeg") right center / cover no-repeat;
+  background-blend-mode: overlay;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar estilo Figma */
+.topbar {
+  background: rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid rgba(170, 96, 255, 0.32);
+  backdrop-filter: blur(6px);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo .accent {
+  color: #c47bff;
+}
+
+
+/* ===== AJUSTES PARA FICAR IGUAL AO FIGMA ===== */
+
+/* Título "BIBLIOTECA" */
+.right-col h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Grid de jogos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 26px;
+  padding-top: 10px;
+}
+
+/* Card do jogo estilo Figma */
+.game-card {
+  background: rgba(12, 12, 18, 0.8);
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid rgba(180, 120, 255, 0.18);
+  box-shadow:
+    0 0 22px rgba(130, 40, 255, 0.15),
+    inset 0 0 12px rgba(255, 255, 255, 0.04);
+  transition: 0.2s;
+}
+
+.game-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* Título do jogo estilo Figma */
+.game-title {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Container de status */
+.game-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+/* Badge de status estilo Figma */
+.tag {
+  background: rgba(80, 20, 140, 0.5);
+  border: 1px solid rgba(180, 120, 255, 0.22);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: #e7d9ff;
+}
+
+/* Ajuste APENAS de visual, sem mexer na posição */
+.left-col .card {
+  background: rgba(12, 12, 18, 0.82);
+  border: 1px solid rgba(175, 120, 255, 0.22);
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow:
+      0 0 22px rgba(130, 40, 255, 0.20),
+      inset 0 0 12px rgba(255, 255, 255, 0.05);
+}
+
+.left-col {
+  position: fixed;
+  left: 25px;
+  top: 100px; /* ajusta pra alinhar com o topo abaixo da navbar */
+  width: 260px;
 }
